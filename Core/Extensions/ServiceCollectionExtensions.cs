@@ -1,3 +1,5 @@
+using Core.Application.Interfaces;
+using Core.Application.Services;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Core.Extensions;
@@ -12,8 +14,8 @@ public static class ServiceCollectionExtensions
     /// </summary>
     public static IServiceCollection AddCore(this IServiceCollection services)
     {
-        // TODO: Register application services here
-        // services.AddScoped<IUserService, UserService>();
+        // Register application services
+        services.AddScoped<IAuthService, AuthService>();
 
         return services;
     }

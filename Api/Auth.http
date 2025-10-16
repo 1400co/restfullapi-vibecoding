@@ -1,0 +1,42 @@
+### DummyApiRest - Autenticación JWT
+### Archivo de pruebas HTTP para endpoints de autenticación
+
+@baseUrl = https://localhost:5001/api
+@token = 
+
+### 1. Login con usuario admin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+### 2. Login con usuario normal
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "user",
+  "password": "user123"
+}
+
+### 3. Login con credenciales inválidas (debería fallar)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "invalid",
+  "password": "wrong"
+}
+
+### 4. Obtener información del usuario autenticado (requiere token)
+### Primero ejecuta el login y copia el token, luego reemplaza YOUR_TOKEN_HERE
+GET {{baseUrl}}/auth/me
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### 5. Ejemplo con token real (reemplaza con tu token actual)
+# GET {{baseUrl}}/auth/me
+# Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+

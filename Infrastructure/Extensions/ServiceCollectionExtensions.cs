@@ -1,3 +1,5 @@
+using Core.Application.Interfaces;
+using Infrastructure.Services;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Infrastructure.Extensions;
@@ -12,6 +14,9 @@ public static class ServiceCollectionExtensions
     /// </summary>
     public static IServiceCollection AddInfrastructure(this IServiceCollection services)
     {
+        // Register JWT service
+        services.AddScoped<IJwtService, JwtService>();
+
         // TODO: Register DbContext here
         // services.AddDbContext<AppDbContext>(options => ...);
 
